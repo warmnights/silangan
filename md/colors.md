@@ -1,10 +1,12 @@
 # Color Controls
 
-> **Purpose:** Lists the variables that control the colors of buttons, cards and full-width sections, what each one changes, and where it is used. Use it to try a new palette quickly.
-> **Read when:** Changing colors, trying a palette, or adding a new button, card or section.
-> **Related:** [overview.md](overview.md) · [global.md](global.md) · [css-writing-guide.md](css-writing-guide.md)
+> **Purpose:** Lists the variables that control the colors of the page, buttons, header, links, labels, form fields, footer and scrollbar, what each one changes, and where it is used. Use it to try a new palette quickly.
+> **Read when:** Changing colors, trying a palette, or adding a new button, link or section.
+> **Related:** [overview.md](overview.md) · [global.md](global.md) · [css-writing-guide.md](css-writing-guide.md) · [bugs.md](bugs.md)
 
-The variables are in `:root` at the top of `css/style.css`, in the block called **QUICK COLOR CONTROLS**. Every page uses them, so one change shows up on every page.
+The variables are in `:root` at the top of `css/style.css`. The base colors come first, and the **QUICK CONTROLS** block follows them. Every page uses them, so one change shows up on every page.
+
+The site is a dark emerald page with cream text and gold details. Dark green text is used only on the gold buttons.
 
 ---
 
@@ -14,132 +16,182 @@ There are two layers, and both live in `:root`.
 
 | Layer | Variables | What a change does |
 | --- | --- | --- |
-| Base palette | `--color-background`, `--color-primary`, `--color-accent` and the others | Changes everything that uses that color, including parts with no quick control (nav, footer, forms) |
-| Quick controls | `--button-*`, `--card-*`, `--header-*`, `--band-*` | Changes one kind of element only |
+| Base palette | `--page-bg`, `--page-bg-top`, `--page-glow`, `--color-text`, `--color-primary`, `--color-ink`, `--color-shade` | Changes everything that uses that color, including parts with no quick control (nav links, breadcrumb, numerals, diamonds, borders) |
+| Quick controls | `--button-*`, `--header-*`, `--link-*`, `--label-*`, `--field-*`, `--footer-bg`, `--scrollbar-*`, `--page-gradient` | Changes one kind of element only |
 
-Each quick control starts as a base color, for example `--button-bg: var(--color-card);`. To change only the buttons, replace the right-hand side with a color:
+Each quick control starts as a base color, for example `--button-bg: var(--color-primary);`. To change only the buttons, replace the right-hand side with a color:
 
 ```css
---button-bg: #C9704A;
---band-bg-alt: #3A1114;
+--button-bg: #D8B56A;
+--footer-bg: color-mix(in srgb, var(--color-shade) 40%, transparent);
 ```
 
-Hex colors are written in capitals and only inside `:root`. To go back to following the base palette, put the `var(--color-...)` value back.
+Hex colors are written in capitals and only inside `:root`. A see-through color is written with `color-mix` (a color mixed with `transparent`), never with `rgba`. To go back to following the base palette, put the `var(--color-...)` value back.
+
+### Trying a new palette
+
+Four base colors set the whole look. Change these and the rest follows:
+
+| Variable | Now | What it is |
+| --- | --- | --- |
+| `--page-bg` | `#06170F` | The darkest green, at the bottom of the page |
+| `--page-bg-top` | `#0B2A21` | The green at the top of the page |
+| `--page-glow` | `#1B5240` | The soft light at the top center |
+| `--color-primary` | `#C9A45C` | Gold: buttons, links, labels, logo, numerals, diamonds |
+| `--color-text` | `#F2E6CF` | Cream: text and headings |
+
+`--color-ink` (the text on gold buttons) is the same as `--page-bg`. `--color-shade` is black, used for shadows and to darken. `--color-text-muted` is `--color-text` at 78%, so it follows the cream.
 
 ---
 
 ## 2. Buttons
 
-Used by `.button` and `.button-outline`, and by the page buttons: the Browse link on Log In, Sign Up and Forgot Password (`.auth-browse-link`), the submit buttons on those pages (`.auth-button`), the Search button in the home hero (`.hero-search button`), All Foods (`.regional-discovery-button`), Map (`.map-explore-button`) and Near Me (`.near-explore-button`).
+Used by `.button` and `.button-outline`, the Search button in the home hero (`.hero-search button`) and the skip link.
 
 | Variable | Changes | Starts as |
 | --- | --- | --- |
-| `--button-bg` | Filled button: background | `--color-card` (golden caramel) |
-| `--button-text` | Filled button: text | `--color-ink` (dark sangria) |
-| `--button-border` | Filled `.button`: border. Page buttons have no border. | `--color-card` |
-| `--button-bg-hover` | Every button: background on hover | `--color-secondary` (light caramel) |
-| `--button-text-hover` | Every button: text on hover | `--color-ink` |
-| `--button-border-hover` | Every `.button`: border on hover | `--color-secondary` |
-| `--button-outline-text` | Outline button: text | `--color-secondary` |
-| `--button-outline-border` | Outline button: border | `--color-secondary` |
+| `--button-bg` | Filled button: background | `--color-primary` (gold) |
+| `--button-text` | Filled button: text | `--color-ink` (dark green) |
+| `--button-border` | Filled button: border | `--color-primary` |
+| `--button-bg-hover` | Filled button: background on hover | `--color-text` (cream) |
+| `--button-text-hover` | Filled button: text on hover | `--color-ink` |
+| `--button-border-hover` | Filled button: border on hover | `--color-text` |
+| `--button-outline-text` | Outline button: text | `--color-primary` |
+| `--button-outline-border` | Outline button: border | `--color-primary` |
+| `--button-outline-bg-hover` | Outline button: background on hover | `--color-primary` |
+| `--button-outline-text-hover` | Outline button: text on hover | `--color-ink` |
 
 Notes:
 
-- An outline button (`button button-outline`) has a see-through background. It turns into the hover colors when hovered.
-- The two Recipes card links do not use these variables, because they sit on golden caramel recipe cards, where a caramel button would disappear. `.recipe-card-source-link` is dark sangria (`--color-ink`) with cream text, and turns tan with dark text on hover. `.recipe-card-method-link` is tan with dark sangria text, and turns cream on hover.
-- The Log In, Sign Up and Forgot Password submit buttons (`.auth-button`) take the filled colors, but while they are disabled they show a muted look of their own: dark sangria text on tan, with a border.
+- An outline button (`button button-outline`) has a see-through background. On hover it fills with gold and its text turns dark green.
+- A disabled button (the "Show Another Dish" button, the sign-in buttons) is faded to 70% and does not react to hover. It keeps its normal colors.
+- The Search button in the hero follows `--button-bg` and `--button-text`, so a new button color shows there too.
 
 ---
 
-## 3. Cards
+## 3. Header
 
-Used by every card: `.card` (fresh finds, regional discoveries, popular foods, random food and recipe cards), the trivia card, the restaurant notice, the featured food and recipe panels, the recipe method boxes, the island cards, the regional food cards, and the All Foods and Top Foods cards.
-
-### Backgrounds and border
+The navigation bar is dark glass. It runs the full screen width and has three controls.
 
 | Variable | Changes | Starts as |
 | --- | --- | --- |
-| `--card-bg` | Background of a card on the darker band | `--color-card` (golden caramel) |
-| `--card-bg-alt` | Background of a card on the lighter band (`.card-on-secondary`, the All Foods and Top Foods cards) | `--color-card` |
-| `--card-border` | Border of the cards that have one | `--color-border` |
-
-A card sits on one kind of band, so the two backgrounds are separate controls. Both start as golden caramel, which stands out on the dark red page. Set `--card-bg-alt` to another color to make cards on the lighter band different.
-
-### Text, from most to least important
-
-| Level | Variable | Changes | Starts as |
-| --- | --- | --- | --- |
-| 1 | `--card-title` | The card title (`h3`, `h4`) | `--color-ink` |
-| 2 | `--card-text` | The description | `--color-ink` |
-| 3 | `--card-label` | Category, location and other small captions | `--color-ink` |
-| 4 | `--card-link` | Links such as "Discover Kinunot", and the focus ring inside a card | `--color-ink` |
+| `--header-bg` | The see-through tint over the page | `--page-bg` at 40% |
+| `--header-menu-bg` | The almost solid tint behind the dropdown and the open phone menu | `--page-bg-top` at 96% |
+| `--header-blur` | How much the page behind the bar is blurred | `14px` |
 
 Notes:
 
-- `--card-title` is applied by giving each card its own `--color-heading`, and `--card-link` by giving it its own `--focus-ring`. Because of that, headings and the keyboard focus ring inside a card are dark sangria, the same as the text. Small chips over photos (island numbers, region tags, recipe categories) use a tan or light caramel background with `--color-ink`, never the heading color, which is cream on the red page.
-- The trivia highlight follows `--card-label`.
-- A border exists only where a card already had one. The featured food and recipe panels, the island cards and the Terms and Privacy contents box have none. The All Foods and Regions food cards have a faint border of their own that does not follow `--card-border`.
+- The logo, the menu button and the current page link are gold. The other links are cream and turn gold on hover. They follow `--color-primary` and `--color-text`.
+- At 40% the page shows through the bar, so cream links over a bright dish plate can be harder to read. Check the links while scrolling before lowering it.
+- Browsers without `backdrop-filter`, and visitors who ask for less transparency, get a solid bar in `--page-bg`, and a solid dropdown in `--page-bg-top`.
 
 ---
 
-## 4. Full-width bands and the page texture
-
-Only the background. A band is a full-width section, such as a hero or a section with its own background.
+## 4. Links and labels
 
 | Variable | Changes | Starts as |
 | --- | --- | --- |
-| `--band-bg` | The first band color, used by every other section on a page | `transparent` |
-| `--band-bg-alt` | The second band color, used by every page hero and every other section | `transparent` |
-| `--page-texture` | The image painted on the page behind everything | `assets/images/backgrounds/texture-burgundy.webp` |
-| `--page-overlay` | A dark layer painted over the texture, to keep the page dark | `rgba(0, 0, 0, 0.3)` (30% black) |
+| `--link-text` | Text links (`.text-link`) | `--color-primary` |
+| `--link-text-hover` | Text links on hover, and form field borders on hover and focus | `--color-text` |
+| `--label-text` | Small gold lines (`.label`, the footer headings, the footer tagline, form labels, the fact names and the list numbers) | `--color-primary` |
+| `--label-size` | Size of those small lines | `0.75rem` |
+| `--label-spacing` | Space between their letters | `0.16em` |
 
-Both band variables are transparent, so no section covers the page. The texture shows through behind every section. It is a dark burgundy marbled pattern that repeats as a 754px by 955px tile, left to right and top to bottom, from the top center of the page. The `body` paints it over the `--page-bg` base (`#361214`) with the 30% black `--page-overlay` on top.
-
-Keep the texture dark. On the base color `--page-bg` cream text is 12.2:1, muted cream 8.1:1 and light caramel text 9.0:1, and the overlay only darkens the page more. A lighter patch in the texture lowers these. The lightest patch of `texture-burgundy.webp` has not been measured yet (see [bugs.md](bugs.md)), so check cream text on the lightest patch before changing the texture or the overlay. Text on the page uses `--color-text`, `--color-heading` and `--color-secondary` (light caramel). Dark sangria (`--color-ink`) is only for text on cards, buttons, chips and form fields.
-
-To bring the alternating bands back, set `--band-bg` and `--band-bg-alt` to `var(--color-background)` and `var(--color-background-secondary)`, and set the body `background-image` to `none`. The page text is cream now, so also set `--color-text` and `--color-heading` back to `var(--color-ink)`. To make one section solid, set the background in that section's own rule.
-
-The navigation bar and the footer are full width too, but they are not bands. The navigation bar is dark glass and the footer uses `--color-surface` (smoked moss) with light text. The glass runs the full screen width and has three controls: `--header-bg` is the see-through tint over the page (the page color at 80%), `--header-blur` is how much the page behind it is blurred (14px), and `--header-menu-bg` is the almost solid tint (96%) behind the dropdown and the open phone menu. The tint is tested at 80%. Over pure white, the worst case, cream links are 6.6:1 and the light caramel hover is 4.9:1. Over a golden caramel card they are 9.1:1 and 6.7:1. Below 80% the hover can drop under 4.5:1 over very light content (4.1:1 at 75%), so check the links before lowering it. Browsers without `backdrop-filter`, and visitors who ask for less transparency, get a solid bar in `--page-bg`.
+Small gold text is at its weakest on the brightest part of the page glow. See the contrast table below and item 5 in [bugs.md](bugs.md).
 
 ---
 
-## 5. Not covered by these controls
+## 5. Page background
 
-These still use the base palette directly, so change them through `--color-*` or ask for a control:
+The page is painted once, on the `body`. There is no texture, no image and no section background.
 
-- Navigation bar text, links and menu button. Only the bar's and dropdown's background has controls, `--header-bg`, `--header-menu-bg` and `--header-blur`.
-- Footer
-- Form fields and labels
-- Hero search box and its suggestion chips
-- The "Social" sign-in buttons and the 404 link chips
-- The mahogany "random food" box on the home page
-- Image cards on All Foods (the category cards)
-- Tags and number badges
-- The skip link
-- The focus ring, which has its own variable, `--focus-ring`. It is light caramel (`--color-secondary`) on the red page. Cards set it to dark sangria, the footer keeps light caramel, and the random food box sets it to cream, so it stays visible on every surface (see [global.md](global.md#7-variables)).
+| Variable | Changes | Starts as |
+| --- | --- | --- |
+| `--page-gradient` | The soft glow at the top, falling off to dark green | A radial gradient of `--page-glow`, over a linear gradient from `--page-bg-top` to `--page-bg` |
+
+Every section is open on this gradient. The only framed area is `.panel`, which has a thin gold line and no background. To make one section solid, set the background in that section's own rule.
+
+### Text on the page
+
+| Text | Color | On `--page-bg` | On `--page-bg-top` | On `--page-glow` |
+| --- | --- | --- | --- | --- |
+| Cream text and headings | `--color-text` | 14.9:1 | 12.4:1 | 7.3:1 |
+| Muted cream | `--color-text-muted` | 9.3:1 | 8.1:1 | 5.1:1 |
+| Gold | `--color-primary` | 7.9:1 | 6.5:1 | 3.8:1 |
+
+Gold on the full glow is below 4.5:1, which small text needs. The glow only reaches that color near the top center of the page, so check the breadcrumb and labels at the top of the inner pages in a browser.
 
 ---
 
-## 6. Check the contrast
+## 6. Form fields
+
+Used by the hero search box and by `.form-field`.
+
+| Variable | Changes | Starts as |
+| --- | --- | --- |
+| `--field-bg` | Field background | `--page-bg` at 45% |
+| `--field-border` | The thin gold line of the field | `--color-primary` |
+| `--field-text` | Text typed into the field | `--color-text` |
+
+Notes:
+
+- The placeholder is muted cream. A field label is always a real `<label>`, in the small gold style (`--label-text`).
+- On hover and focus the field line turns cream (`--link-text-hover`).
+- The checkbox color follows `--color-primary`.
+
+---
+
+## 7. Footer and scrollbar
+
+| Variable | Changes | Starts as |
+| --- | --- | --- |
+| `--footer-bg` | The footer background, a darker layer over the page | `--color-shade` at 25% |
+| `--scrollbar-track` | The scrollbar track | `--color-shade` at 45% over `--page-bg` |
+| `--scrollbar-thumb` | The scrollbar thumb | `--color-text` at 25% over `--page-glow` (a light green) |
+| `--scrollbar-thumb-hover` | The scrollbar thumb on hover | `--color-text` at 45% over `--page-glow` |
+
+Notes:
+
+- The footer text is muted cream, the headings and the logo are gold, and the links turn gold on hover. Muted cream on the footer is 9.3:1 or better.
+- Chrome, Edge and Safari use the scrollbar only with a mouse, and show it with no arrow buttons. A phone keeps its own thin scrollbar and only gets the thumb color. Firefox gets a thin scrollbar in the same colors.
+- The thumb on the track is 3.9:1, which is enough for a non-text part.
+
+---
+
+## 8. Not covered by these controls
+
+These use the base palette directly, so change them through the base colors, or ask for a control:
+
+- Nav links, the logo and the menu button
+- Headings (`--color-heading`, which follows `--color-text`)
+- Borders and thin lines: `--color-border` is gold at 35%, and `--border-line` uses it. The plate ring, the dividers, the panel and the diamonds' lines all follow it.
+- The gold diamonds, the numerals, the breadcrumb current page and the trivia highlight (`--color-primary`)
+- The focus ring, which has its own variable, `--focus-ring`. It is gold on every surface, because every surface is dark green.
+- The dropdown shadow (`--shadow-menu`, black at 35%)
+
+---
+
+## 9. Check the contrast
 
 When text and background colors change, check each pair with a contrast checker. Small text needs at least 4.5:1.
 
-| Text | On |
-| --- | --- |
-| `--button-text` | `--button-bg` |
-| `--button-text-hover` | `--button-bg-hover` |
-| `--button-outline-text` | the red page |
-| `--card-title`, `--card-text`, `--card-label`, `--card-link` | both `--card-bg` and `--card-bg-alt` |
-| `--color-text`, `--color-heading` | the red page, at its lightest patch |
-| `--color-text` and `--color-heading` | both bands |
+| Text | On | Now |
+| --- | --- | --- |
+| `--button-text` | `--button-bg` | 7.9:1 |
+| `--button-text-hover` | `--button-bg-hover` | 14.9:1 |
+| `--button-outline-text` | the page, at its lightest | 3.8:1 (see above) |
+| `--color-text`, `--color-heading` | the page, at its lightest | 7.3:1 |
+| `--color-text-muted` | the page, at its lightest | 5.1:1 |
+| `--color-primary` (gold text) | the page, at its lightest | 3.8:1 |
 
-The current pairs are listed in [global.md](global.md#7-variables).
+The full list of pairs is in [global.md](global.md).
 
 ---
 
-## 7. Adding new things
+## 10. Adding new things
 
-- A new button uses `class="button"`, or `class="button button-outline"`. A page button written with its own class takes its colors from the `--button-*` variables.
-- A new card uses `class="card"`, with `card-on-secondary` when it sits on a lighter band. A page card background uses `var(--card-bg)` or `var(--card-bg-alt)`, and its border uses `var(--card-border)`.
-- A new full-width section carries `full-bleed` in the HTML and needs no background, because the page texture shows through. Add `background-color: var(--band-bg)` only to make it solid.
-- The base colors are not used directly for these three things.
+- A new button uses `class="button"`, or `class="button button-outline"`. It takes its colors from the `--button-*` variables.
+- A new link uses `class="text-link"`. A new small gold line uses `class="label"`.
+- A new full-width section carries `full-bleed` in the HTML and needs no background, because the page gradient shows through. Add a background only to make one section solid.
+- A contained area, like a form or a notice, uses `class="panel"`. Keep these rare.
+- A new gold detail uses `var(--color-primary)`, and new text uses `var(--color-text)` or `var(--color-text-muted)`. Never write a hex color outside `:root`. If a new color is needed, add a variable in the matching group in `:root`, with a short comment.
