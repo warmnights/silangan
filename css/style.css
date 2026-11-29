@@ -91,7 +91,8 @@
 
     /*
 
-        Text on the green page is cream. Dark green (--color-ink) is for text on the gold parts: the buttons.
+        Text on the green page is cream.
+        Dark green (--color-ink) is for text on the gold parts: the buttons.
 
     */
 
@@ -117,7 +118,8 @@
 
     /*
 
-        BUTTONS: Used by .button, .button-outline and the search button.
+        BUTTONS
+            Used by .button, .button-outline and the search button.
 
     */
 
@@ -137,11 +139,10 @@
 
     /*
 
-        HEADER: The navigation bar is dark glass.
+        HEADER
             --header-bg is the see-through tint
             --header-blur is how much the page behind it is blurred
             --header-menu-bg is the almost solid tint behind the dropdown and the open phone menu
-            Keep --header-bg at 70% or more so the links stay readable.
 
     */
 
@@ -151,7 +152,8 @@
 
     /*
 
-        LINKS AND LABELS: Used by .text-link and the search suggestions (links), and by .label, the footer headings and the footer tagline (labels).
+        LINKS AND LABELS
+            Used by .text-link and the search suggestions (links), and by .label, the footer headings and the footer tagline (labels).
 
     */
 
@@ -164,7 +166,7 @@
 
     /*
 
-        PAGE BACKGROUND: A soft green glow at the top that falls off to dark green at the bottom.
+        PAGE BACKGROUND
 
     */
 
@@ -172,7 +174,8 @@
 
     /*
 
-        FORM FIELDS: Used by the search box and by .form-field.
+        FORM FIELDS
+            Used by the search box and by .form-field.
 
     */
 
@@ -182,7 +185,7 @@
 
     /*
 
-        PLATES: The round top-down dish images.
+        PLATES
             --plate-size is a dish in a row
             --plate-size-large is the dish beside the hero text
             --plate-size-small is a dish in a list row (.plates-rows)
@@ -197,7 +200,7 @@
 
     /*
 
-        FOOTER: Only the background. It is a slightly darker band at the bottom of the page.
+        FOOTER
 
     */
 
@@ -205,7 +208,7 @@
 
     /*
 
-        SCROLLBAR: The page scrollbar. The track is darker than the page and the thumb is a lighter green, so the bar stands out from the dark page.
+        SCROLLBAR
 
     */
 
@@ -263,13 +266,13 @@ html {
 
 /*
 
-    Scrollbar: a green bar on a darker track, with no arrow buttons.
-    Chrome, Edge and Safari use the -webkit- rules, and only with a mouse.
-    A phone keeps its own thin scrollbar, which shows only while scrolling
-    and fades out, so it only gets the color. Firefox does not know the
-    -webkit- rules, so it gets scrollbar-color and scrollbar-width instead.
-    Chrome ignores the -webkit- rules once scrollbar-color is set, which is
-    why the Firefox rule is behind @supports.
+    SCROLLBAR
+        Chrome, Edge and Safari use the -webkit- rules, and only with a mouse.
+        A phone keeps its own thin scrollbar, which shows only while scrolling
+        and fades out, so it only gets the color. Firefox does not know the
+        -webkit- rules, so it gets scrollbar-color and scrollbar-width instead.
+        Chrome ignores the -webkit- rules once scrollbar-color is set, which is
+        why the Firefox rule is behind @supports.
 
 */
 
@@ -503,13 +506,6 @@ main:focus {
     backdrop-filter: blur(var(--header-blur));
     -webkit-backdrop-filter: blur(var(--header-blur));
 }
-
-/*
-
-    The logo is text for now. To use an image later, put an <img> inside
-    this link and set its height here.
-
-*/
 
 .site-nav-logo {
     margin-inline-end: auto;
@@ -981,7 +977,7 @@ main:focus {
 /*
 
 
-    PLATES: TOP-DOWN DISHES FLOATING ON THE GREEN
+    PLATES
 
 
 */
@@ -1069,7 +1065,7 @@ main:focus {
 /*
 
 
-    PAGE HEADER: THE SHORT OPENING OF EVERY PAGE EXCEPT THE HOMEPAGE
+    PAGE HEADER
 
 
 */
@@ -1202,7 +1198,7 @@ main:focus {
 /*
 
 
-    SHARED COMPONENTS: PARTS ANY INNER PAGE CAN REUSE
+    SHARED COMPONENTS
 
 
 */
@@ -1489,7 +1485,7 @@ main:focus {
             <div><dt>MAKES</dt><dd>4 servings</dd></div>
         </dl>
 
-*/.button-outline:hover
+*/
 
 .facts-list {
     display: flex;
