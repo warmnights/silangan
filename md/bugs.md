@@ -2,23 +2,73 @@
 
 > **Purpose:** Records the problems found in the latest review of the site, in priority order, with the fix for each.
 > **Read when:** Deciding what to fix next, or before submitting the project.
-> **Related:** [overview.md](overview.md) · [improvement-plan.md](improvement-plan.md) · [global.md](global.md) · [css-property-guide.md](css-property-guide.md)
+> **Related:** [overview.md](overview.md) · [improvement-plan.md](improvement-plan.md) · [global.md](global.md) · [colors.md](colors.md) · [css-property-guide.md](css-property-guide.md)
 
-**Scope of the review.** The review covered 15 HTML pages, 14 CSS files and 1 JS file, checked against [global.md](global.md) and the guides. It was a read of the code only. The pages were not opened in a browser, so items marked **Check in browser** still need a visual check.
+**Scope of the review.** The review covered 15 HTML pages, 12 CSS files and 1 JS file from the emerald and gold redesign. The checks were run by script (paths, anchors, headings, labels, ids, ARIA, CSS rules and variables) and by rendering every page at 320, 375, 768, 1024 and 1440px wide to look for sideways scrolling. The pages were not judged by eye, so items marked **Check in browser** still need a visual check. The zip had no `assets/` folder, so image, font and favicon files could not be checked.
 
-**Status.** Nothing here stops the site from working. Three items remain. Two need JavaScript, so they wait for the JavaScript stage in [improvement-plan.md](improvement-plan.md). The third needs the page texture file to measure.
+**Status.** Nothing here stops the site from working. Five items remain. Items 1 and 5 are quick fixes. Items 2, 3 and 4 wait for the JavaScript stage in [improvement-plan.md](improvement-plan.md) or need a small wording change.
 
 This file is a snapshot. When an item is fixed, remove it from the table and the list below.
 
 | # | Problem | Where | Priority | Effort |
 |---|---|---|---|---|
-| 1 | The More menu does not close on Escape or outside click | `js/nav.js` | Medium | Small |
-| 2 | The home page says search works, but search is disabled | `index.html` | Medium | Small |
-| 3 | The page texture contrast has not been measured | `texture-burgundy.webp` | Low | Small |
+| 1 | Three links on the Map page point to ids that do not exist | `pages/map.html`, `pages/regions.html` | High | Small |
+| 2 | 37 "Read about" and search links all open the "coming soon" page | 5 pages | Medium | Small |
+| 3 | The home page search is disabled, but it is the first thing visitors see | `index.html` | Medium | Small |
+| 4 | The More menu does not close on Escape or outside click | `js/nav.js` | Medium | Small |
+| 5 | Small gold text on the brightest part of the page glow is below 4.5:1 | `css/style.css` | Medium | Small |
 
 ---
 
-## 1. The More menu does not close on Escape or outside click
+## 1. Three links on the Map page point to ids that do not exist
+
+**Problem.** Each island group on the Map page links to a part of the Regions page:
+
+- `regions.html#luzon-favorites`
+- `regions.html#visayas-favorites`
+- `regions.html#mindanao-favorites`
+
+`regions.html` has no element with any of these ids. The ids on that page are on the headings (`luzon-title`, `visayas-title`, `mindanao-title`). The links open the Regions page at the top instead of at the right island group.
+
+**Fix.** Add the id to the three chapter sections in `pages/regions.html`:
+
+```html
+<section class="chapter" id="luzon-favorites" aria-labelledby="luzon-title">
+<section class="chapter" id="visayas-favorites" aria-labelledby="visayas-title">
+<section class="chapter" id="mindanao-favorites" aria-labelledby="mindanao-title">
+```
+
+These are on lines 166, 280 and 361. The header height is already handled by `scroll-padding-top` on `html`, so the section heading will not hide under the nav.
+
+## 2. 37 "Read about" and search links all open the "coming soon" page
+
+**Problem.** Every dish link goes to `food-details.html`, which says "Dish Pages Coming Soon". It is on 5 pages:
+
+| Page | Links |
+|---|---|
+| `index.html` | 8 |
+| `pages/foods.html` | 11 |
+| `pages/top-foods.html` | 7 |
+| `pages/regions.html` | 7 |
+| `pages/random-food.html` | 4 |
+
+**Impact.** A visitor who taps "Read about Kinunot" lands on a page that has nothing about Kinunot. The link text promises more than the page gives.
+
+**Fix, simple.** Keep the links, but make the text honest, for example "Dish page coming soon", or link to `foods.html` until the dish pages exist.
+
+**Fix, complete.** Build the dish pages. This is the dish pages stage in [improvement-plan.md](improvement-plan.md).
+
+## 3. The home page search is disabled, but it is the first thing visitors see
+
+**Problem.** The hero has a search box and a Search button, both with `disabled`. The line "Try a search:" under it offers two suggestions (Chicken Adobo, Sinigang) that open the "coming soon" page. The hero text no longer promises that search works, which is better than before, but a disabled box in the first screen can still look broken.
+
+**Fix, simple.** Change "Try a search:" to "Popular dishes:", and add a short "Dish search is coming soon." line, or replace the box with two buttons (Top Foods, All Foods).
+
+**Fix, complete.** Make it work. This is Stage 2.2 of [improvement-plan.md](improvement-plan.md). A small script sends the search to the All Foods page and filters the plates there.
+
+The README lists search as a known limitation.
+
+## 4. The More menu does not close on Escape or outside click
 
 **Problem.** "More" in the nav is a `<details>` element. `js/nav.js` handles only the hamburger menu (`.is-open`). On a wide screen the More menu stays open when the page is clicked or Escape is pressed. It closes only when "More" is clicked again.
 
@@ -46,60 +96,59 @@ This file is a snapshot. When an item is fixed, remove it from the table and the
     }
 ```
 
-## 2. The home page says search works, but search is disabled
+## 5. Small gold text on the brightest part of the page glow is below 4.5:1
 
-**Problem.** The home hero says "Search Filipino dishes by name or ingredient." The search input and the Search button both have `disabled`, so nothing can be typed. The two "Try a search" chips (Chicken Adobo, Sinigang) open the "coming soon" page.
+**Problem.** The page background is a soft glow at the top (`--page-glow`, `#1B5240`) falling off to dark green. Gold (`--color-primary`, `#C9A45C`) has this contrast:
 
-**Impact.** Search is the first thing visitors try. A disabled box under a promise looks broken.
+| Gold on | Ratio |
+|---|---|
+| `--page-bg` (`#06170F`) | 7.9:1 |
+| `--page-bg-top` (`#0B2A21`) | 6.5:1 |
+| `--page-glow` (`#1B5240`) | 3.8:1 |
 
-**Fix, simple.** Make the wording honest:
-- Tagline: "Dish search is coming soon." or "Browse Filipino dishes by name, region or ingredient."
-- Keep `disabled`, and change the chips label to "Popular dishes:".
+Inner pages open with the breadcrumb, the gold `.label` and the h1 right where the glow is brightest. Small gold text (`--label-size` is 0.75rem) needs 4.5:1.
 
-**Fix, complete.** Make it work. This is Stage 2.2 of [improvement-plan.md](improvement-plan.md). A small script sends the search to the All Foods page and filters the cards there.
+**Check in browser.** Open All Foods or Top Foods and look at the breadcrumb and the gold line under the nav. If it reads clearly, the real background there is darker than the full glow color and this can wait.
 
-The README lists search as a known limitation.
+**Fix.** Mix a little cream into the label gold. In `:root`:
 
-## 3. The page texture contrast has not been measured
+```css
+--label-text: color-mix(in srgb, var(--color-text) 30%, var(--color-primary));
+```
 
-**Problem.** The page background is `texture-burgundy.webp` with a 30% black overlay. The contrast numbers in [global.md](global.md#7-variables) are measured on the flat base color `--page-bg` (cream text 12.2:1, light caramel 9.0:1). The texture has lighter patches, and the lightest one has not been measured. The earlier red texture was measured at its lightest patch, so those numbers do not apply to this file.
-
-**Fix.** Open the texture in an image editor, find its lightest patch, add the 30% black overlay, and check cream text, muted cream and light caramel against it with a contrast checker. Each must stay at 4.5:1 or more. Then write the lightest patch color and the results into [global.md](global.md#7-variables) and [colors.md](colors.md#4-full-width-bands-and-the-page-texture).
+That gives about 4.7:1 on the full glow and still looks gold. The breadcrumb current page (`.breadcrumb-list [aria-current="page"]`) uses `--color-primary` and can use `--label-text` too.
 
 ---
 
 ## Checked and fine
 
-- Every local `href` and `src` resolves, including the `assets/` files, and every `#anchor` has a matching `id`.
-- No duplicate ids. Every `aria-controls`, `aria-labelledby` and `aria-describedby` that exists points to a real id.
-- Every class in the HTML has a CSS rule. The only unused class in the CSS is `is-open`, which `nav.js` adds.
-- No undefined or unused CSS variables, no hex or rgb colors outside `:root`, no `!important`, no empty rules, no tabs, and balanced braces in all 14 CSS files.
-- All 15 pages have one `<h1>`, a unique `<title>` in the `Page | Silangan` format, a meta description, `lang`, a viewport tag, the skip link, `id="main"`, one `.container` and `nav.js`.
-- The header and footer are identical on all pages apart from the path prefix and `aria-current`.
-- All 77 images have `width` and `height`, and every input has a label or `aria-label`.
-- Font weights used (400, 600, 700) match the weights loaded.
-- CSS property order matches [css-property-guide.md](css-property-guide.md) in all 14 files.
-- No pixel border radii (apart from `50%` circles), no `transition: all`, and the menu button names the menu it controls (`aria-controls`).
-- The home page buttons use the shared `.button` and `.button-outline` classes.
-- Only the documented breakpoints are used, plus a landscape height query, pointer-type queries and the glass header queries.
+- Every local `href` and `src` in the HTML points to a path in the right form for its folder, and every `#anchor` on the same page has a matching `id`. The only broken anchors are the three in item 1. Files in `assets/` were not in the zip, so whether they exist could not be checked.
+- No duplicate ids. Every `aria-controls` and `aria-labelledby` points to a real id.
+- Every class in the HTML has a CSS rule. The only unused classes in the CSS are `is-open`, which `nav.js` adds, and `form-hint`, which is a shared component not used yet.
+- No undefined CSS variables (`--recipe-plate-size` is defined inside `recipes.css`), no hex or rgb colors outside `:root`, no `!important`, no id selectors, and balanced braces in all 12 CSS files. The stray `.button-outline:hover` line is gone from `style.css`.
+- All 15 pages have one `<h1>`, headings in order, a unique `<title>` in the `Page | Silangan` format, a unique meta description, `lang`, a viewport tag, the skip link, `<main id="main" tabindex="-1">` and `nav.js`.
+- `aria-current="page"` is on the right nav link on every page. The Login, Sign Up, Forgot Password, Terms, Privacy and Food Details pages are not in the nav, so they have none.
+- The header and footer are identical on all pages apart from the path prefix and `aria-current`. `404.html` and `food-details.html` add a hidden "More from Silangan" heading in the footer.
+- Every `<img>` has `alt`, `width` and `height`. Every input has a label or `aria-label`, and the two checkboxes are wrapped in their label.
+- No page scrolls sideways at 320, 375, 768, 1024 or 1440px.
+- `nav.js` works as written: the button, Escape, outside click, link click and resizing to desktop all close the hamburger menu.
 
 ## Informational, not issues
 
 - **`404.html` uses root paths** (`/css/style.css`). This is correct on Vercel. It looks unstyled when the file is opened straight from a folder, so test it through the live site or a local server.
-- **Wine accent on the red page** is only 2.1:1, so page-level accent text and focus rings use light caramel (`--color-secondary`, 9.0:1). The wine accent stays on light parts such as form field focus borders.
-- **The hero artwork is gone.** The home hero no longer uses the sky, sun and mountain images, so no page references them. If `sky.svg`, `sun.svg`, `mountains-back.svg` or `mountains-front.svg` are still in `assets/images/backgrounds/`, they can be deleted.
-- **Open Graph tags** (the preview card when the link is shared) are not set. This is an improvement, not a fix. See [improvement-plan.md](improvement-plan.md).
+- **The forms use `method="get"`.** They are switched off, so nothing is sent. When login and sign-up are built, change them to `method="post"`, or a password would end up in the address bar.
+- **External links** (Kawaling Pinoy, Visit Bicol and so on) open in the same tab and have no `rel`. This is fine for the project.
+- **Open Graph tags** (the preview card when the link is shared) and `<meta name="theme-color" content="#06170F">` are not set. This is an improvement, not a fix. See [improvement-plan.md](improvement-plan.md).
+- **Files to prepare:** these images are referenced and should exist in `assets/images/plates/`: `chicken-adobo`, `sinigang`, `lechon`, `lechon-kawali`, `halo-halo`, `sisig`, `chicken-inasal`, `chicken-pastil`, `pancit-canton`, `turon`, `bicol-express`, `kinunot`, `pinangat`, `kinalas`, `ilocos-empanada` and `la-paz-batchoy` (all `.png`). The Map page also needs `assets/images/map/island-groups-philippines.png`.
 
 ## Check in browser before submitting
 
-1. Open the More menu, then click outside it and press Escape (item 1).
-2. Home hero: the search box, the tagline and the nav logo (item 2).
-3. Hover the buttons on Log In, Near Me and the 404 page. They are golden caramel with dark sangria text and turn light caramel on hover, so check that the change is easy to see.
-4. Home hero: the headline, tagline, search box and chips are cream on the page texture. Check that they read clearly, including the italic tagline and the placeholder text in the search box.
-5. Tab through a page with cards. The focus ring inside a golden caramel card should be dark sangria. On the red page it should be light caramel, in the footer light caramel, and in the random food box cream.
-6. Home page buttons (Near Me, fresh finds, popular foods and the surprise dish) at 1280px and 360px wide. They use the shared button classes, so size and hover color changed slightly.
-7. The photo corners on the Log In page, now `--radius-lg`.
-8. Foods, top foods and regions cards at 360px wide. Link text such as "Discover La Paz Batchoy →" should fit on one line.
-9. Reload a long page such as foods with the Network tab open. Content should not jump as images load, and `.woff2` fonts should load with no 404s.
-10. Turn on "reduce motion" in the system settings. Smooth scrolling and card lifts should stop.
-11. Download the shared Google Drive folder to a new location and open `index.html`. The `css`, `pages`, `js` and `assets` folders must still be in place, and the styles, images and fonts must load.
+1. Home hero: the search box and the "Try a search:" line (item 3), then the breadcrumb and gold text at the top of All Foods and Top Foods (item 5).
+2. On the Map page, click each island group. The Regions page should open at that group (item 1).
+3. Open the More menu on a wide screen, then click outside it and press Escape (item 4).
+4. Scroll with a mouse in Chrome or Edge. The scrollbar should be green with no arrows. On a phone it should keep the thin system scrollbar.
+5. Recipes and Random Food: the facts rows should show thin lines above and below.
+6. Tab through a page. The gold focus ring should be visible on every link and button, including inside the footer.
+7. Turn on "reduce motion" in the system settings. Smooth scrolling and the button press should stop.
+8. Reload a long page such as All Foods with the Network tab open. Content should not jump as images load, and the `.woff2` fonts should load with no 404s.
+9. Download the project to a new location and open `index.html`. The `css`, `pages`, `js` and `assets` folders must still be in place, and the styles, images and fonts must load.
