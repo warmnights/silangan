@@ -227,7 +227,7 @@
     --leaf-broad-right: url('../assets/images/decor/leaf-broad-right.svg');
     --leaf-broad-left: url('../assets/images/decor/leaf-broad-left.svg');
 
-    --leaf-filter-near: drop-shadow(0.9rem 1.6rem 1.1rem color-mix(in srgb, var(--color-shade) 60%, transparent)) blur(2px);
+    --leaf-filter-near: drop-shadow(0.9rem 1.6rem 1.1rem color-mix(in srgb, var(--color-shade) 60%, transparent)) blur(4px);
     --leaf-filter-mid: drop-shadow(0.5rem 0.9rem 0.6rem color-mix(in srgb, var(--color-shade) 50%, transparent)) blur(5px);
     --leaf-filter-far: brightness(0.65) blur(10px);
     --leaf-filter-front: brightness(0.8) blur(16px);
@@ -2026,6 +2026,7 @@ main:focus {
 .hero,
 .fresh-finds-section,
 .popular-foods-section,
+.regional-discoveries-section,
 .trivia-section,
 .random-food-section {
     position: relative;
@@ -2034,18 +2035,25 @@ main:focus {
     isolation: isolate;
 }
 
-.hero-plate .plate-image {
+.hero-content,
+.hero-plate .plate-image,
+.trivia-content .plate-image {
     position: relative;
 }
 
 .hero::before,
 .hero::after,
+.hero-content::before,
 .hero-plate .plate-image::before,
+.fresh-finds-section::before,
 .fresh-finds-section::after,
 .popular-foods-section::before,
 .popular-foods-section::after,
+.regional-discoveries-section::before,
+.regional-discoveries-section::after,
 .trivia-section::before,
 .trivia-section::after,
+.trivia-content .plate-image::before,
 .random-food-section::before,
 .random-food-section::after {
     content: "";
@@ -2074,6 +2082,16 @@ main:focus {
     filter: var(--leaf-filter-far);
 }
 
+.hero-content::before {
+    top: -4rem;
+    right: 14%;
+
+    width: clamp(6rem, 10vw, 9rem);
+
+    background-image: var(--leaf-broad-right);
+    filter: var(--leaf-filter-far);
+}
+
 .hero-plate .plate-image::before {
     top: -6%;
     left: -8%;
@@ -2094,7 +2112,17 @@ main:focus {
     filter: var(--leaf-filter-near);
 }
 
-/* Bicol specialties: one far leaf on the right */
+/* Bicol specialties: a mid leaf on the left, a far leaf on the right */
+
+.fresh-finds-section::before {
+    bottom: 4%;
+    left: -4rem;
+
+    width: clamp(8rem, 14vw, 13rem);
+
+    background-image: var(--leaf-broad-left);
+    filter: var(--leaf-filter-mid);
+}
 
 .fresh-finds-section::after {
     top: 3rem;
@@ -2128,7 +2156,29 @@ main:focus {
     filter: var(--leaf-filter-far);
 }
 
-/* Halo-halo: a mid leaf bottom left, a far leaf top right */
+/* From around the Philippines: a far leaf top left, a mid leaf bottom right */
+
+.regional-discoveries-section::before {
+    top: 2rem;
+    left: -5rem;
+
+    width: clamp(11rem, 20vw, 18rem);
+
+    background-image: var(--leaf-long-right);
+    filter: var(--leaf-filter-far);
+}
+
+.regional-discoveries-section::after {
+    right: -3rem;
+    bottom: -1rem;
+
+    width: clamp(8rem, 13vw, 12rem);
+
+    background-image: var(--leaf-broad-right);
+    filter: var(--leaf-filter-mid);
+}
+
+/* Halo-halo: a mid leaf bottom left, a far leaf top right, and a mid leaf behind the plate */
 
 .trivia-section::before {
     bottom: -1rem;
@@ -2137,6 +2187,16 @@ main:focus {
     width: clamp(9rem, 16vw, 15rem);
 
     background-image: var(--leaf-long-right);
+    filter: var(--leaf-filter-mid);
+}
+
+.trivia-content .plate-image::before {
+    right: -6%;
+    bottom: -4%;
+
+    width: 40%;
+
+    background-image: var(--leaf-broad-right);
     filter: var(--leaf-filter-mid);
 }
 
@@ -2503,9 +2563,10 @@ main:focus {
 
 @media (max-width: 640px) {
 
-    /* The halo-halo leaf would sit behind the italic line on a narrow
-       screen, so it is hidden. The other leaves stay at the edges. */
+    /* These two leaves would sit behind text on a narrow screen, so they
+       are hidden. The other leaves stay at the edges. */
 
+    .fresh-finds-section::before,
     .trivia-section::before {
         display: none;
     }
