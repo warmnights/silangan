@@ -210,6 +210,30 @@
 
     /*
 
+        LEAVES
+            Decoration only. Leaves are scattered behind the home sections, and
+            the depth comes from three looks:
+            Every leaf is blurred. The farther away it is, the more blurred.
+            near   a little blurred, with a long shadow (it is close to the page)
+            mid    softer, with a shorter shadow
+            far    darker and more blurred, with no shadow (it is far behind)
+            front  the most blurred, in front of the text, at the edge of a section
+            The pictures are in assets/images/decor/. Swap a file to change a leaf.
+
+    */
+
+    --leaf-long-right: url('../assets/images/decor/leaf-long-right.svg');
+    --leaf-long-left: url('../assets/images/decor/leaf-long-left.svg');
+    --leaf-broad-right: url('../assets/images/decor/leaf-broad-right.svg');
+    --leaf-broad-left: url('../assets/images/decor/leaf-broad-left.svg');
+
+    --leaf-filter-near: drop-shadow(0.9rem 1.6rem 1.1rem color-mix(in srgb, var(--color-shade) 60%, transparent)) blur(2px);
+    --leaf-filter-mid: drop-shadow(0.5rem 0.9rem 0.6rem color-mix(in srgb, var(--color-shade) 50%, transparent)) blur(5px);
+    --leaf-filter-far: brightness(0.65) blur(10px);
+    --leaf-filter-front: brightness(0.8) blur(16px);
+
+    /*
+
         FOOTER
 
     */
@@ -1978,6 +2002,181 @@ main:focus {
 /*
 
 
+    SCATTERED LEAVES (HOME PAGE DECORATION)
+
+
+*/
+
+
+/*
+
+    The leaves are not in the HTML. Each one is a ::before or ::after on a
+    home section, so they need no alt text and are easy to remove: delete
+    this whole section. A leaf sits behind the text (z-index: -1), and
+    isolation: isolate keeps it behind the text of its own section only.
+    overflow-x: clip cuts a leaf at the side of the screen, so it never makes
+    the page scroll sideways. Up and down it is not cut, so a leaf can
+    reach over the line into the next section.
+
+    The look of each leaf (how blurred it is) is one of the
+    --leaf-filter-* variables in :root.
+
+*/
+
+.hero,
+.fresh-finds-section,
+.popular-foods-section,
+.trivia-section,
+.random-food-section {
+    position: relative;
+    overflow-x: clip;
+
+    isolation: isolate;
+}
+
+.hero-plate .plate-image {
+    position: relative;
+}
+
+.hero::before,
+.hero::after,
+.hero-plate .plate-image::before,
+.fresh-finds-section::after,
+.popular-foods-section::before,
+.popular-foods-section::after,
+.trivia-section::before,
+.trivia-section::after,
+.random-food-section::before,
+.random-food-section::after {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    aspect-ratio: 1;
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    pointer-events: none;
+}
+
+/* Hero: a far leaf top left, one peeking out from behind the plate (on the plate's own ring), and a near leaf bottom right */
+
+.hero::before {
+    top: -3rem;
+    left: -5rem;
+
+    width: clamp(12rem, 24vw, 22rem);
+
+    background-image: var(--leaf-long-right);
+    filter: var(--leaf-filter-far);
+}
+
+.hero-plate .plate-image::before {
+    top: -6%;
+    left: -8%;
+
+    width: 50%;
+
+    background-image: var(--leaf-long-left);
+    filter: var(--leaf-filter-mid);
+}
+
+.hero::after {
+    right: -3rem;
+    bottom: -4rem;
+
+    width: clamp(9rem, 17vw, 16rem);
+
+    background-image: var(--leaf-broad-left);
+    filter: var(--leaf-filter-near);
+}
+
+/* Bicol specialties: one far leaf on the right */
+
+.fresh-finds-section::after {
+    top: 3rem;
+    right: -4rem;
+
+    width: clamp(11rem, 20vw, 18rem);
+
+    background-image: var(--leaf-broad-right);
+    filter: var(--leaf-filter-far);
+}
+
+/* Dishes to explore: a near leaf on the left, a far leaf on the right */
+
+.popular-foods-section::before {
+    top: 14%;
+    left: -5rem;
+
+    width: clamp(8rem, 15vw, 14rem);
+
+    background-image: var(--leaf-long-right);
+    filter: var(--leaf-filter-near);
+}
+
+.popular-foods-section::after {
+    right: -3rem;
+    bottom: 12%;
+
+    width: clamp(11rem, 22vw, 20rem);
+
+    background-image: var(--leaf-broad-right);
+    filter: var(--leaf-filter-far);
+}
+
+/* Halo-halo: a mid leaf bottom left, a far leaf top right */
+
+.trivia-section::before {
+    bottom: -1rem;
+    left: -3rem;
+
+    width: clamp(9rem, 16vw, 15rem);
+
+    background-image: var(--leaf-long-right);
+    filter: var(--leaf-filter-mid);
+}
+
+.trivia-section::after {
+    top: 1rem;
+    right: -4rem;
+
+    width: clamp(11rem, 20vw, 18rem);
+
+    background-image: var(--leaf-long-left);
+    filter: var(--leaf-filter-far);
+}
+
+/* Random food: a near leaf bottom left, and a big blurred leaf in front at the bottom right */
+
+.random-food-section::before {
+    bottom: 0;
+    left: -4rem;
+
+    width: clamp(9rem, 17vw, 16rem);
+
+    background-image: var(--leaf-broad-left);
+    filter: var(--leaf-filter-near);
+}
+
+.random-food-section::after {
+    z-index: 1;
+    right: -5rem;
+    bottom: -1rem;
+
+    width: clamp(12rem, 26vw, 24rem);
+
+    background-image: var(--leaf-long-left);
+    filter: var(--leaf-filter-front);
+}
+
+
+/*
+
+
     FOOTER
 
 
@@ -2303,6 +2502,13 @@ main:focus {
 /* ---------- Phones (up to 640px) ---------- */
 
 @media (max-width: 640px) {
+
+    /* The halo-halo leaf would sit behind the italic line on a narrow
+       screen, so it is hidden. The other leaves stay at the edges. */
+
+    .trivia-section::before {
+        display: none;
+    }
 
     .footer-main {
         grid-template-columns: 1fr;
