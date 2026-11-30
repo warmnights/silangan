@@ -112,8 +112,8 @@ Inner pages do not get a big hero. They open with a compact page header.
 
 | Class | Purpose |
 | --- | --- |
-| `.page-header-section` | The first section of an inner page. It has a thin line under it that ends in a small gold diamond. Always used with `full-bleed`. |
-| `.page-header-only` | Added when nothing sits under the header (a coming soon page), so the line and the diamond are switched off |
+| `.page-header-section` | The first section of an inner page. A small gold diamond sits on its bottom edge, in the middle of the fading gold line that starts the next section. Always used with `full-bleed`. |
+| `.page-header-only` | Added when nothing sits under the header (a coming soon page), so the diamond is switched off |
 | `.page-header-content` | The centered block (at most 48rem wide) that holds the breadcrumb, `.label`, `<h1>` and intro. One word of the `h1` may be wrapped in `<em>` to color it gold. |
 | `.page-header-intro` | The one short intro line |
 | `.breadcrumb`, `.breadcrumb-list` | The breadcrumb: `<nav class="breadcrumb">` with an `<ol class="breadcrumb-list list-reset">`. The last item is `<li aria-current="page">`. The links are at least 44px tall to tap. |
@@ -122,7 +122,7 @@ Inner pages do not get a big hero. They open with a compact page header.
 
 | Class | Purpose |
 | --- | --- |
-| `.chapter` | A heading column (a numeral, a label and an `h3`) beside a wider content column, with a thin line above. Stack several to build a long page. |
+| `.chapter` | A heading column (a numeral, a label and an `h3`) beside a wider content column, with a fading gold line above. Stack several to build a long page. |
 | `.chapter-intro` | The heading column of a `.chapter`: the numeral, a `.label` and an `h3` |
 | `.numeral` | A large gold serif number. It is decoration, so it gets `aria-hidden="true"`. |
 | `.numbered-list` | An ordered list with thin lines between items and a small gold number in front of each (drawn by CSS): `<ol class="numbered-list list-reset">` |
@@ -145,7 +145,7 @@ Forms are calm and open: a small gold label, then a field with a thin gold line 
 | `.form-hint` | A small muted line under a field, such as a password rule |
 | `.form-row` | Two small things on one line, like "Remember me" and "Forgot password?". It wraps on narrow screens. |
 | `.form-check` | A checkbox with its text. The label is the tap area. |
-| `.form-footer` | The area under a form: a thin line, then a short line of text and a button, centered |
+| `.form-footer` | The area under a form: a fading gold line, then a short line of text and a button, centered |
 
 The search box on the home page uses the same field variables (`--field-*`).
 
@@ -158,7 +158,8 @@ Page stylesheets do not restyle these.
 - **Skip link:** `.skip-link`. It is hidden until it receives keyboard focus.
 - **Site header and navigation:** `.site-header`, `.site-nav`, `.site-nav-logo`, `.site-nav-links`, `.site-nav-dropdown`, `.site-nav-dropdown-menu`, `.site-nav-chevron`, `.site-nav-actions`, `.site-nav-divider`, `.site-nav-cta`, `.site-nav-toggle` (it holds two icons, `.icon-menu` and `.icon-close`, and the close icon shows while the menu is open). The header is sticky at `z-index: 10`, and the More menu is `z-index: 11`. The bar is a glass tint (`--header-bg`) with a blur (`--header-blur`) and is `--site-nav-height` tall. The logo is text, set in the heading font with `--logo-spacing`. Below 1080px the links and buttons collapse into a hamburger menu, where `nav.js` toggles `.is-open`. Without `backdrop-filter`, or when the visitor asks for less transparency, the bar is solid.
 - **Hero (home page only):** `.hero`, `.hero-content`, `.hero-title`, `.hero-intro`, `.hero-search`, `.search-suggestions`, `.search-suggestions-label`. The hero fills the first screen (the screen height minus the nav bar, never taller than `--hero-max-height`) and centers its content in two columns. At 900px the plate goes on top and the text below it.
-- **Home page sections:** `.fresh-finds-section`, `.popular-foods-section`, `.regional-discoveries-section`, `.trivia-section`, `.near-me-section`, `.random-food-section` and their parts (`.popular-foods-footer`, `.regions-list`, `.region`, `.region-name`, `.region-description`, `.trivia-content`, `.trivia-description`, `.trivia-highlight`, `.near-me-content`, `.near-me-info`, `.near-me-description`, `.random-food-content`). Every home section except Near Me has the same top and bottom space, `--section-space`. Near Me is a slimmer strip: `2.5rem` of space between two thin lines.
+- **Home page sections:** `.fresh-finds-section`, `.popular-foods-section`, `.regional-discoveries-section`, `.trivia-section`, `.near-me-section`, `.random-food-section` and their parts (`.popular-foods-footer`, `.regions-list`, `.region`, `.region-name`, `.region-description`, `.trivia-content`, `.trivia-description`, `.trivia-highlight`, `.near-me-content`, `.near-me-info`, `.near-me-description`, `.random-food-content`). Every home section except Near Me has the same top and bottom space, `--section-space`. Near Me is a slimmer strip: `2.5rem` of space under its fading gold line.
+- **Section lines:** every home section, the footer and every section after a page header starts with the fading gold line (`--line-fade`). On inner pages one rule in `style.css` (`.page-header-section ~ .full-bleed`) draws it, so a page stylesheet never adds its own border between sections. Lines between the rows of a list (`.region`, `.recipe`, `.numbered-list`) and lines inside a box stay solid (`--border-line`).
 - **Footer:** `.footer`, `.footer-main`, `.footer-logo`, `.footer-brand`, `.footer-brand-tagline`, `.footer-links`, `.footer-about`, `.footer-bottom`, `.footer-legal`. The footer is a dark tint (`--footer-bg`) under a thin line.
 
 ---
@@ -197,7 +198,7 @@ The variables are in `:root` at the top of `style.css`. What each color control 
 | Footer and scrollbar | `--footer-bg`, `--scrollbar-track`, `--scrollbar-thumb`, `--scrollbar-thumb-hover` |
 | Text sizes | `--text-base`, `--text-small`, `--text-h1`, `--text-h2`, `--text-h3`, `--text-numeral` |
 | Spacing | `--section-space` (space above and below every section), `--section-gap` (space under a section header) |
-| Lines and motion | `--border-line` (a thin line in the border color), `--transition` (`0.2s ease`) |
+| Lines and motion | `--border-line` (a thin line in the border color), `--line-fade` (a thin gold line that fades out at both ends, drawn as a background at the top of a section), `--transition` (`0.2s ease`) |
 | Shape and shadow | `--radius-md`, `--radius-pill`, `--shadow-menu` |
 | Sizes | `--container-width` (1300px), `--site-nav-height` (72px), `--hero-max-height` (64rem), `--logo-spacing` |
 

@@ -164,7 +164,7 @@ These use the base palette directly, so change them through the base colors, or 
 
 - Nav links, the logo and the menu button
 - Headings (`--color-heading`, which follows `--color-text`)
-- Borders and thin lines: `--color-border` is gold at 35%, and `--border-line` uses it. The plate ring, the dividers, the panel and the diamonds' lines all follow it.
+- Borders and thin lines: `--color-border` is gold at 35%, and `--border-line` uses it. `--line-fade` is the fading gold line at the top of each section (gold at 45%, fading out at both ends). The plate ring, the row dividers, the panel and the diamonds' lines all follow the border color.
 - The gold diamonds, the numerals, the breadcrumb current page and the trivia highlight (`--color-primary`)
 - The focus ring, which has its own variable, `--focus-ring`. It is gold on every surface, because every surface is dark green.
 - The dropdown shadow (`--shadow-menu`, black at 35%)

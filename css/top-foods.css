@@ -55,7 +55,11 @@
 .featured-food-dish {
     margin-block-start: 2rem;
     padding-block-start: 2rem;
-    border-block-start: var(--border-line);
+
+    background-image: var(--line-fade);
+    background-size: 100% 1px;
+    background-position: top;
+    background-repeat: no-repeat;
 }
 
 .featured-food-dish h3 {
@@ -71,10 +75,6 @@
 
 */
 
-
-.filipino-favorites-section {
-    border-block-start: var(--border-line);
-}
 
 /*
 
@@ -98,10 +98,6 @@
 
 */
 
-
-.top-foods-cta-section {
-    border-block-start: var(--border-line);
-}
 
 .top-foods-cta-content {
     max-width: 44rem;

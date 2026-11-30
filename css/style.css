@@ -1084,10 +1084,11 @@ main:focus {
 /*
 
     Inner pages don't get a big hero. They open with a breadcrumb, a
-    small gold label, the h1 and one intro line. The thin line under
-    the header ends in a small gold diamond (the ::after), a nod to the
-    diamond corner marks in the reference posters. The diamond only sits
-    in place, it doesn't move, so it needs no reduced-motion rule.
+    small gold label, the h1 and one intro line. Under the header sits
+    the fading gold line of the next section, with a small gold diamond
+    (the ::after) in its middle, a nod to the diamond corner marks in
+    the reference posters. The diamond only sits in place, it doesn't
+    move, so it needs no reduced-motion rule.
 
 */
 
@@ -1095,7 +1096,6 @@ main:focus {
     position: relative;
 
     padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3.5rem, 8vw, 6rem);
-    border-block-end: var(--border-line);
 }
 
 .page-header-section::after {
@@ -1115,17 +1115,28 @@ main:focus {
 
 /*
 
-    Add .page-header-only next to .page-header-section on a page that has
-    nothing under its header, like a coming soon page. The thin line and
-    the diamond divide the header from the content below it, and here
-    the footer is what comes next, so they are switched off:
-    class="page-header-section page-header-only full-bleed"
+    Every section after the page header starts with the same fading gold
+    line as the home sections and the footer. Pages don't draw their own
+    lines between sections.
 
 */
 
-.page-header-only {
-    border-block-end: 0;
+.page-header-section ~ .full-bleed {
+    background-image: var(--line-fade);
+    background-size: 100% 1px;
+    background-position: top;
+    background-repeat: no-repeat;
 }
+
+/*
+
+    Add .page-header-only next to .page-header-section on a page that has
+    nothing under its header, like a coming soon page. The diamond marks
+    the line under the header, and here the footer is what comes next,
+    so it is switched off:
+    class="page-header-section page-header-only full-bleed"
+
+*/
 
 .page-header-only::after {
     display: none;
@@ -1277,7 +1288,11 @@ main:focus {
     grid-template-columns: 1fr 2.2fr;
 
     padding-block: 3.5rem;
-    border-block-start: var(--border-line);
+
+    background-image: var(--line-fade);
+    background-size: 100% 1px;
+    background-position: top;
+    background-repeat: no-repeat;
 }
 
 .chapter-intro h3 {
@@ -1770,7 +1785,11 @@ main:focus {
 .form-footer {
     margin-block-start: 2.5rem;
     padding-block-start: 2.5rem;
-    border-block-start: var(--border-line);
+
+    background-image: var(--line-fade);
+    background-size: 100% 1px;
+    background-position: top;
+    background-repeat: no-repeat;
 
     text-align: center;
 }

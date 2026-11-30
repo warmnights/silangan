@@ -37,12 +37,6 @@
     padding-block: var(--section-space);
 }
 
-.recipe-index-section,
-.recipe-methods-section,
-.recipes-cta-section {
-    border-block-start: var(--border-line);
-}
-
 
 /*
 

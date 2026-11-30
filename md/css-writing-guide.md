@@ -188,7 +188,7 @@ Reusable values live in `:root`, grouped with a blank line between groups.
 | Quick controls | `--button-*`, `--header-*`, `--link-*`, `--label-*`, `--field-*`, `--plate-*`, `--footer-bg` | `--button-bg`, `--header-bg`, `--label-size`, `--plate-size` |
 | Type scale | `--text-*` | `--text-base`, `--text-small`, `--text-h1`, `--text-h2`, `--text-h3` |
 | Spacing | named for the thing | `--page-gutter`, `--section-space`, `--section-gap` |
-| Repeated values | named for the thing | `--border-line`, `--transition`, `--logo-spacing` |
+| Repeated values | named for the thing | `--border-line`, `--line-fade`, `--transition`, `--logo-spacing` |
 | Radius | `--radius-*` | `--radius-md`, `--radius-pill` |
 | Shadows | `--shadow-*` | `--shadow-menu` |
 | Focus ring | `--focus-ring` | `--focus-ring` |

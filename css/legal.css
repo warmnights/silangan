@@ -91,16 +91,21 @@
 
 .legal-block {
     margin-block-end: 2.5rem;
-    padding-block-end: 2.5rem;
-    border-block-end: var(--border-line);
 
     overflow-wrap: break-word;
 }
 
+.legal-block + .legal-block {
+    padding-block-start: 2.5rem;
+
+    background-image: var(--line-fade);
+    background-size: 100% 1px;
+    background-position: top;
+    background-repeat: no-repeat;
+}
+
 .legal-block:last-child {
     margin-block-end: 0;
-    padding-block-end: 0;
-    border-block-end: 0;
 }
 
 .legal-block h2 {

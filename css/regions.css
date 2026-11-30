@@ -25,14 +25,3 @@
 .regions-cta-section {
     padding-block: var(--section-space);
 }
-
-/*
-
-    The spotlight is the one framed band on the page: thin gold lines
-    above and below, like the near me notice on the homepage.
-
-*/
-
-.bicol-spotlight-section {
-    border-block: var(--border-line);
-}

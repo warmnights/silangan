@@ -36,11 +36,6 @@
     padding-block: var(--section-space);
 }
 
-.random-discoveries-section,
-.random-cta-section {
-    border-block-start: var(--border-line);
-}
-
 
 /*
 
