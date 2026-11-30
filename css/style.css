@@ -157,10 +157,10 @@
 
     */
 
-    --link-text: var(--color-primary);
+    --link-text: #D9B572;
     --link-text-hover: var(--color-text);
 
-    --label-text: var(--color-primary);
+    --label-text: #D9B572;
     --label-size: 0.75rem;
     --label-spacing: 0.16em;
 
